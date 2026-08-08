@@ -38,6 +38,7 @@ function render() {
   renderChart(wins, losses);
   renderRanking(visible);
   renderHistory(visible);
+  document.title = visible.length ? `雀记 · ${visible.length} 局战绩` : "雀记 · 麻将战绩分析";
 }
 
 function renderPlayers() {
@@ -68,7 +69,7 @@ function renderChart(wins, losses) {
   if (!total) { const p = document.createElement("p"); p.className = "empty-chart"; p.textContent = "记录牌局后，这里会显示胜负比例。"; legend.appendChild(p); return; }
   const circumference = 2 * Math.PI * 44; let offset = 0;
   entries.forEach(item => {
-    if (item.value) { const length = item.value / total * circumference; const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle"); circle.setAttribute("class","donut-segment"); circle.setAttribute("cx","60"); circle.setAttribute("cy","60"); circle.setAttribute("r","44"); circle.setAttribute("stroke",item.color); circle.setAttribute("stroke-dasharray",`${length} ${circumference-length}`); circle.setAttribute("stroke-dashoffset",String(-offset)); group.appendChild(circle); offset += length; }
+    if (item.value) { const length = item.value / total * circumference; const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle"); circle.setAttribute("class","donut-segment"); circle.setAttribute("cx","60"); circle.setAttribute("cy","60"); circle.setAttribute("r","44"); circle.setAttribute("stroke",item.color); circle.setAttribute("stroke-linecap","round"); circle.setAttribute("stroke-dasharray",`${Math.max(0,length-2)} ${circumference-Math.max(0,length-2)}`); circle.setAttribute("stroke-dashoffset",String(-offset)); group.appendChild(circle); offset += length; }
     const row = document.createElement("div"); row.className = "legend-item"; row.innerHTML = `<i style="background:${item.color}"></i><div><span>${item.label}</span><strong>${item.value} 局 · ${Math.round(item.value/total*100)}%</strong></div>`; legend.appendChild(row);
   });
 }
@@ -107,7 +108,7 @@ function renderHistory(visible) {
 
 $("#player-form").addEventListener("submit", event => { event.preventDefault(); const input=$("#player-name"); const name=input.value.trim(); if(!name)return; if(players.includes(name)){showToast("这个选手已经存在");return;} players.push(name); input.value=""; save(); render(); $("#player").value=name; showToast(`已添加选手：${name}`); });
 $("#game-form").addEventListener("submit", event => { event.preventDefault(); if(!players.length)return; const amount=Number($("#amount").value); if(!Number.isFinite(amount)||amount<0)return; games.push({id:safeId(),player:$("#player").value,result:new FormData(event.currentTarget).get("result"),amount,date:$("#date").value,note:$("#note").value.trim()}); save(); render(); $("#amount").value=""; $("#note").value=""; $("#amount").focus(); showToast("本局战绩已保存"); });
-document.querySelectorAll(".period-button").forEach(button=>button.addEventListener("click",()=>{ activePeriod=button.dataset.period; document.querySelectorAll(".period-button").forEach(item=>item.classList.toggle("active",item===button)); render(); }));
+document.querySelectorAll(".period-button").forEach(button=>button.addEventListener("click",()=>{ activePeriod=button.dataset.period; document.querySelectorAll(".period-button").forEach(item=>{ const selected=item===button; item.classList.toggle("active",selected); item.setAttribute("aria-pressed",String(selected)); }); render(); }));
 $("#clear-all").addEventListener("click",()=>{ if(games.length&&confirm("确定清空全部麻将战绩吗？此操作无法撤销。")){games=[];save();render();showToast("全部战绩已清空");} });
 function showToast(message){const toast=$("#toast");toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),1800);}
 render();

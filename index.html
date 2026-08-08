@@ -3,70 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3f4f2">
+  <meta name="theme-color" content="#fff9ef">
+  <meta name="description" content="雀记——简洁好用的麻将战绩记录与分析工具">
   <title>雀记 · 麻将战绩分析</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ornament ornament-left" aria-hidden="true">❦</div>
+  <div class="ornament ornament-right" aria-hidden="true">❦</div>
   <main class="app-shell">
-    <nav class="topbar">
-      <a class="brand" href="#"><span class="brand-mark">雀</span><span>雀记</span></a>
+    <nav class="topbar" aria-label="主导航">
+      <a class="brand" href="#" aria-label="雀记首页"><span class="brand-mark">雀</span><span class="brand-copy">雀记<small>CHRONICLE OF TILES</small></span></a>
       <div class="period-switch" aria-label="统计范围">
-        <button class="period-button active" type="button" data-period="month">本月</button>
-        <button class="period-button" type="button" data-period="all">全部</button>
+        <button class="period-button active" type="button" data-period="month" aria-pressed="true">本月</button>
+        <button class="period-button" type="button" data-period="all" aria-pressed="false">全部</button>
       </div>
       <div class="today" id="today"></div>
     </nav>
 
     <header class="welcome">
-      <div><p class="overline">麻将战绩中心</p><h1>牌局有输赢，<br><span>数据有答案。</span></h1></div>
-      <p id="period-description">正在分析本月战绩</p>
+      <div><p class="overline"><span class="mini-star">◆</span> MAHJONG CHRONICLE</p><h1>牌桌上的每一局，<br><span>都将载入史册。</span></h1><div class="welcome-doodles" aria-hidden="true">— ❦ —</div></div>
+      <div class="period-status"><i></i><p id="period-description">正在分析本月战绩</p></div>
     </header>
 
     <section class="dashboard" aria-label="战绩概览">
       <article class="hero-card">
-        <div class="card-top"><span id="summary-label">本月整体胜率</span><span class="live-dot"></span></div>
+        <div class="card-top"><span id="summary-label">本月整体胜率</span><span class="live-label"><i></i>实时统计</span></div>
         <strong id="win-rate">0%</strong>
         <p id="win-rate-note">还没有本月战绩</p>
-        <div class="hero-glow"></div>
+        <div class="hero-pattern" aria-hidden="true"><span class="tile-face">發<small>THE VERDANT TILE</small></span></div>
+        <div class="hero-glow" aria-hidden="true"></div>
       </article>
-      <article class="metric-card"><div class="metric-icon rounds-icon">局</div><div><span>记录场次</span><strong id="total-rounds">0</strong></div></article>
-      <article class="metric-card"><div class="metric-icon money-icon">¥</div><div><span>合计输赢</span><strong id="net-amount">¥0.00</strong></div></article>
+      <article class="metric-card"><div class="metric-icon rounds-icon">局</div><div><span>记录场次</span><strong id="total-rounds">0</strong><small>累计有效记录</small></div><i class="card-sparkle" aria-hidden="true">◆</i></article>
+      <article class="metric-card"><div class="metric-icon money-icon">¥</div><div><span>合计输赢</span><strong id="net-amount">¥0.00</strong><small>胜局减去负局</small></div><i class="card-sparkle" aria-hidden="true">◇</i></article>
     </section>
 
     <section class="main-grid">
       <div class="left-column">
         <article class="glass-card form-card">
-          <div class="section-heading"><div><p class="overline">新增战绩</p><h2>记录一局</h2></div><span class="heading-icon">＋</span></div>
+          <div class="section-heading"><div><p class="overline">NEW CHRONICLE</p><h2>记录一局</h2></div><span class="heading-icon" aria-hidden="true">＋</span></div>
           <form id="game-form">
             <label class="field"><span>选手</span><select id="player" required></select></label>
             <fieldset class="result-switch">
               <legend>本局结果</legend>
-              <label><input type="radio" name="result" value="win" checked><span>赢了</span></label>
-              <label><input type="radio" name="result" value="loss"><span>输了</span></label>
+              <label><input type="radio" name="result" value="win" checked><span><i>↑</i> 赢了</span></label>
+              <label><input type="radio" name="result" value="loss"><span><i>↓</i> 输了</span></label>
             </fieldset>
             <label class="field amount-field"><span>输赢金额（填写正数）</span><div><b>¥</b><input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" required></div></label>
             <div class="field-row">
               <label class="field"><span>日期</span><input id="date" type="date" required></label>
               <label class="field"><span>备注</span><input id="note" type="text" maxlength="24" placeholder="例如：周末牌局"></label>
             </div>
-            <button class="primary-button" type="submit"><span>保存本局战绩</span><span>→</span></button>
+            <button class="primary-button" type="submit"><span>保存本局战绩</span><span aria-hidden="true">→</span></button>
           </form>
         </article>
 
         <article class="glass-card player-card">
-          <div class="section-heading compact"><div><p class="overline">选手管理</p><h2>参赛选手</h2></div><span id="player-count" class="soft-label">0 人</span></div>
-          <form id="player-form" class="player-form"><input id="player-name" type="text" maxlength="12" placeholder="输入选手名字" required><button type="submit">添加</button></form>
+          <div class="section-heading compact"><div><p class="overline">PLAYERS</p><h2>参赛选手</h2></div><span id="player-count" class="soft-label">0 人</span></div>
+          <form id="player-form" class="player-form"><label class="sr-only" for="player-name">选手名字</label><input id="player-name" type="text" maxlength="12" placeholder="输入选手名字" required><button type="submit">添加</button></form>
           <div id="player-chips" class="player-chips"></div>
         </article>
       </div>
 
       <div class="right-column">
         <article class="glass-card analysis-card">
-          <div class="section-heading compact"><div><p class="overline">胜负分析</p><h2 id="chart-title">本月胜负分布</h2></div><span id="month-label" class="soft-label"></span></div>
+          <div class="section-heading compact"><div><p class="overline">OVERVIEW</p><h2 id="chart-title">本月胜负分布</h2></div><span id="month-label" class="soft-label"></span></div>
           <div class="analysis-content">
             <div class="donut-wrap">
-              <svg viewBox="0 0 120 120" role="img" aria-label="胜负比例饼图">
+              <svg viewBox="0 0 120 120" role="img" aria-label="胜负比例圆环图">
                 <circle class="donut-track" cx="60" cy="60" r="44"></circle>
                 <g id="donut-segments" transform="rotate(-90 60 60)"></g>
               </svg>
@@ -77,20 +83,21 @@
         </article>
 
         <article class="glass-card ranking-card">
-          <div class="section-heading compact"><div><p class="overline">选手表现</p><h2>胜率排行榜</h2></div><span class="soft-label">按胜率</span></div>
-          <div id="ranking-empty" class="small-empty">有战绩后即可查看选手排名</div>
+          <div class="section-heading compact"><div><p class="overline">LEADERBOARD</p><h2>胜率排行榜</h2></div><span class="soft-label">按胜率</span></div>
+          <div id="ranking-empty" class="small-empty"><span>♜</span><p>有战绩后即可查看选手排名</p></div>
           <div id="ranking-list" class="ranking-list"></div>
         </article>
 
         <article class="glass-card history-card">
-          <div class="section-heading compact"><div><p class="overline">牌局流水</p><h2>战绩明细</h2></div><button id="clear-all" class="text-button" type="button">清空战绩</button></div>
-          <div id="empty-state" class="empty-state"><div class="empty-symbol">🀄</div><h3>还没有牌局记录</h3><p>添加选手并记录第一局，分析会自动生成。</p></div>
+          <div class="section-heading compact"><div><p class="overline">HISTORY</p><h2>战绩明细</h2></div><button id="clear-all" class="text-button" type="button">清空战绩</button></div>
+          <div id="empty-state" class="empty-state"><div class="empty-symbol"><b>發</b><small>VERDANT</small></div><div class="empty-stars" aria-hidden="true">— ◆ —</div><h3>史册尚待书写</h3><p>添加选手并记录第一局，分析会自动生成。</p></div>
           <ul id="game-list" class="game-list" aria-live="polite"></ul>
         </article>
       </div>
     </section>
+    <footer>雀记 · 让每一场牌局都有据可查</footer>
   </main>
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>
